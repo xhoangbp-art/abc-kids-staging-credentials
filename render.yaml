@@ -1,0 +1,11 @@
+services:
+  - type: web
+    runtime: static
+    name: abc-kids-staging-credentials
+    branch: main
+    buildCommand: python3 -m json.tool public/.well-known/apple-app-site-association > /dev/null
+    staticPublishPath: ./public
+    headers:
+      - path: /.well-known/apple-app-site-association
+        name: Content-Type
+        value: application/json
